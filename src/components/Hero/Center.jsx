@@ -233,9 +233,9 @@ export default function Center() {
 
             {/* Focus status badge */}
             <div className='flex min-w-0 flex-1 items-center justify-end font-mono text-[11px] tracking-wider text-stone-600'>
-              <div className='flex min-w-0 items-center gap-2'>
+              <div className='flex min-w-0 items-center gap-2 min-[360px]:gap-1 sm:gap-2'>
                 <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="min-w-0 uppercase font-semibold text-stone-700">Full-Stack & Security</span>
+                <span className="min-w-0 uppercase font-semibold text-stone-700 min-[360px]:whitespace-nowrap min-[360px]:text-[9px] min-[360px]:tracking-wide sm:text-[11px] sm:tracking-wider">Full-Stack & Security</span>
               </div>
             </div>
           </div>
