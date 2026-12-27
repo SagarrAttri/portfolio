@@ -1,0 +1,106 @@
+/* ── Font Stack: Clean Premium Geometric ──
+   Plus Jakarta Sans  → Headings & display (Satoshi-level, ultra-clean geometric)
+   DM Sans            → Body & UI text (Neue Haas Grotesk feel — optical, airy)
+   DM Mono            → Labels, badges, code (precise, modern mono)
+── */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+@import "tailwindcss";
+
+/* ── Custom Animations ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.15); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s ease-in-out infinite;
+}
+
+/* ── Base Styles ── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  background-color: #faf8f5;
+  color: #18181b;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Font utilities ── */
+.font-display {
+  /* Plus Jakarta Sans: ultra-clean geometric — Satoshi-level premium headings */
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-syne {
+  /* DM Sans: optical, airy, Neue Haas Grotesk feel for subheadings */
+  font-family: 'DM Sans', sans-serif;
+}
+
+.font-mono {
+  /* DM Mono: precise, modern mono for labels, badges, code */
+  font-family: 'DM Mono', 'Courier New', monospace;
+}
+
+.font-body {
+  /* DM Sans: clean, highly legible body text */
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ── Handcrafted Tactile Button & Card Shadows ── */
+.shadow-brutal {
+  box-shadow: 4px 4px 0px 0px #18181b;
+}
+
+.shadow-brutal-red {
+  box-shadow: 4px 4px 0px 0px #991b1b;
+}
+
+.shadow-brutal-lg {
+  box-shadow: 6px 6px 0px 0px #18181b;
+}
+
+.shadow-brutal-sm {
+  box-shadow: 2px 2px 0px 0px #18181b;
+}
+
+.shadow-card-hover {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shadow-card-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #18181b;
+}
+
+/* ── Custom Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #faf8f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #991b1b;
+}
