@@ -60,35 +60,35 @@ export default function AboutMe() {
           </p>
 
           {/* Core Pillars */}
-          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 pt-4">
-            <div className="bg-white border-2 border-stone-900 rounded-2xl p-4 shadow-brutal-sm text-center">
-              <span className="block font-display text-lg sm:text-xl font-extrabold text-[#991b1b] uppercase">Clean</span>
-              <span className="text-[10px] font-mono text-stone-600 uppercase tracking-wider font-semibold">Architecture</span>
+          <div className="grid grid-cols-3 gap-2 sm:gap-4 pt-4">
+            <div className="bg-white border-2 border-stone-900 rounded-2xl p-1 sm:p-4 shadow-brutal-sm text-center">
+              <span className="block font-display text-xs sm:text-xl font-extrabold text-[#991b1b] uppercase">Clean</span>
+              <span className="text-[8px] min-[360px]:text-[9px] sm:text-[10px] font-mono text-stone-600 uppercase tracking-wide font-semibold">Architecture</span>
             </div>
-            <div className="bg-white border-2 border-stone-900 rounded-2xl p-4 shadow-brutal-sm text-center">
-              <span className="block font-display text-lg sm:text-xl font-extrabold text-stone-900 uppercase">Fast</span>
-              <span className="text-[10px] font-mono text-stone-600 uppercase tracking-wider font-semibold">Execution</span>
+            <div className="bg-white border-2 border-stone-900 rounded-2xl p-1 sm:p-4 shadow-brutal-sm text-center">
+              <span className="block font-display text-xs sm:text-xl font-extrabold text-stone-900 uppercase">Fast</span>
+              <span className="text-[8px] min-[360px]:text-[9px] sm:text-[10px] font-mono text-stone-600 uppercase tracking-wide font-semibold">Execution</span>
             </div>
-            <div className="bg-white border-2 border-stone-900 rounded-2xl p-4 shadow-brutal-sm text-center">
-              <span className="block font-display text-lg sm:text-xl font-extrabold text-stone-900 uppercase">Always</span>
-              <span className="text-[10px] font-mono text-stone-600 uppercase tracking-wider font-semibold">Shipping</span>
+            <div className="bg-white border-2 border-stone-900 rounded-2xl p-1 sm:p-4 shadow-brutal-sm text-center">
+              <span className="block font-display text-xs sm:text-xl font-extrabold text-stone-900 uppercase">Always</span>
+              <span className="text-[8px] min-[360px]:text-[9px] sm:text-[10px] font-mono text-stone-600 uppercase tracking-wide font-semibold">Shipping</span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-nowrap items-center gap-2 pt-2">
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-stone-900 text-white font-semibold text-sm border-2 border-stone-900 shadow-brutal hover:translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg hover:bg-[#991b1b] hover:border-[#991b1b] transition-all"
+              className="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-6 py-2 sm:py-3 rounded-xl bg-stone-900 text-white font-semibold text-xs sm:text-sm border-2 border-stone-900 shadow-brutal hover:translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg hover:bg-[#991b1b] hover:border-[#991b1b] transition-all whitespace-nowrap"
             >
               <span>Let's Connect</span>
-              <ArrowUpRight size={16} />
+              <ArrowUpRight size={14} className="sm:w-4 sm:h-4" />
             </a>
 
             <a
               href="#skills"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-stone-900 font-semibold text-sm border-2 border-stone-900 shadow-brutal hover:translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg hover:bg-stone-100 transition-all"
+              className="inline-flex items-center gap-1 sm:gap-2 px-2 sm:px-6 py-2 sm:py-3 rounded-xl bg-white text-stone-900 font-semibold text-xs sm:text-sm border-2 border-stone-900 shadow-brutal hover:translate-x-0.5 hover:-translate-y-0.5 hover:shadow-brutal-lg hover:bg-stone-100 transition-all whitespace-nowrap"
             >
-              <Code2 size={16} />
+              <Code2 size={14} className="sm:w-4 sm:h-4" />
               <span>See Tech Stack</span>
             </a>
           </div>
