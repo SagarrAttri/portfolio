@@ -211,7 +211,7 @@ export default function Center() {
           </div>
 
           {/* Bottom: socials */}
-          <div className='flex items-center justify-between pt-6 border-t-2 border-stone-200'>
+          <div className='flex w-full items-center pt-6 border-t-2 border-stone-200'>
             <div className='flex items-center gap-1'>
               <span className='font-mono text-[9px] tracking-[0.2em] text-stone-400 uppercase mr-3'>Find me</span>
               {[
@@ -232,7 +232,7 @@ export default function Center() {
             </div>
 
             {/* Focus status badge */}
-            <div className='flex items-center gap-2 font-mono text-[11px] tracking-wider text-stone-600'>
+            <div className='ml-auto flex items-center gap-2 font-mono text-[11px] tracking-wider text-stone-600'>
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span className="uppercase font-semibold text-stone-700">Full-Stack & Security</span>
             </div>
