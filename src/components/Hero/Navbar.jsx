@@ -37,7 +37,7 @@ function Navbar() {
         </a>
 
         {/* Desktop Links */}
-        <div className='hidden md:flex items-stretch gap-0 flex-1 pl-2'>
+        <div className='hidden lg:flex items-stretch gap-0 flex-1 pl-2'>
           {navLinks.map((link) => (
             <a
               key={link.label}
@@ -52,7 +52,7 @@ function Navbar() {
         </div>
 
         {/* Desktop CTA */}
-        <div className='hidden md:flex items-center pl-6 border-l-2 border-stone-200'>
+        <div className='hidden lg:flex items-center pl-6 border-l-2 border-stone-200'>
           <a
             href="#contact"
             className='font-mono text-[11px] tracking-[0.2em] uppercase font-bold px-5 py-2 bg-[#0f0f0f] text-[#f5f0e8] hover:bg-red-800 transition-colors duration-200'
@@ -63,7 +63,7 @@ function Navbar() {
 
         {/* Hamburger */}
         <button
-          className='md:hidden flex items-center text-[#0f0f0f] hover:text-red-800 transition-colors px-2'
+          className='lg:hidden flex items-center text-[#0f0f0f] hover:text-red-800 transition-colors px-2'
           onClick={() => setIsOpen(!isOpen)}
           aria-label='Toggle menu'
         >
@@ -73,7 +73,7 @@ function Navbar() {
 
       {/* Mobile Drawer */}
       {isOpen && (
-        <div className='md:hidden fixed top-[55px] right-0 left-0 z-40 bg-[#f5f0e8] border-b-2 border-[#0f0f0f] px-5 py-6 flex flex-col gap-0'>
+        <div className='lg:hidden fixed top-[55px] right-0 left-0 z-40 bg-[#f5f0e8] border-b-2 border-[#0f0f0f] px-5 py-6 flex flex-col gap-0'>
           {navLinks.map((link, i) => (
             <a
               key={link.label}

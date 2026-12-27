@@ -152,9 +152,9 @@ export default function Footer() {
                   href={s.url}
                   target={s.name === 'Email' ? '_self' : '_blank'}
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-2.5 rounded-lg bg-stone-900/60 border border-stone-800/80 hover:border-stone-700 hover:bg-stone-800/70 transition-all text-xs group"
+                  className="flex min-w-0 items-center justify-between gap-2 p-2.5 rounded-lg bg-stone-900/60 border border-stone-800/80 hover:border-stone-700 hover:bg-stone-800/70 transition-all text-xs group"
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     {s.icon ? (
                       <img src={s.icon} alt={s.name} className="w-4 h-4 brightness-100 opacity-80 group-hover:opacity-100" />
                     ) : (
@@ -164,9 +164,9 @@ export default function Footer() {
                       {s.name}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1 text-[11px] text-stone-500 group-hover:text-stone-300 font-mono">
-                    <span>{s.handle}</span>
-                    <ArrowUpRight size={13} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  <div className="flex min-w-0 items-center justify-end gap-1 text-[11px] text-stone-500 group-hover:text-stone-300 font-mono">
+                    <span className={s.name === 'Email' ? 'break-all text-right' : 'text-right'}>{s.handle}</span>
+                    <ArrowUpRight size={13} className="shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
                 </a>
               ))}

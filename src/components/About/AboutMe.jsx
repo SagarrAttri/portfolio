@@ -60,7 +60,7 @@ export default function AboutMe() {
           </p>
 
           {/* Core Pillars */}
-          <div className="grid grid-cols-3 gap-4 pt-4">
+          <div className="grid grid-cols-1 min-[360px]:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 pt-4">
             <div className="bg-white border-2 border-stone-900 rounded-2xl p-4 shadow-brutal-sm text-center">
               <span className="block font-display text-lg sm:text-xl font-extrabold text-[#991b1b] uppercase">Clean</span>
               <span className="text-[10px] font-mono text-stone-600 uppercase tracking-wider font-semibold">Architecture</span>
