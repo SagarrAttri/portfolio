@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
-import { Mail, MapPin, Send, CheckCircle2, Clock, Loader2, AlertCircle } from 'lucide-react'
+import { Mail, MapPin, Send, CheckCircle2, Clock, Loader2, AlertCircle, ArrowUpRight } from 'lucide-react'
+import leetcodeIcon from '../../assets/leetcode.svg'
 
 // Google Sheets Web App URL
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw8J8AinGH_vrR0ZD0HdBzDi3m_Y1DC1J00IZ6hoW51FzGs66_LghZcTifCszW14vix/exec'
@@ -117,6 +118,22 @@ function Contact() {
                 <p className="text-sm font-bold text-stone-900">&lt; 24 Hours (Usually faster)</p>
               </div>
             </div>
+
+            <a
+              href="https://leetcode.com/u/sagar_attri/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group bg-white border-2 border-stone-900 rounded-2xl p-4 shadow-brutal-sm shadow-card-hover flex items-center gap-4"
+            >
+              <div className="w-10 h-10 rounded-xl bg-stone-100 border border-stone-300 flex items-center justify-center">
+                <img src={leetcodeIcon} alt="" className="w-5 h-5" />
+              </div>
+              <div className="flex-1">
+                <p className="text-[10px] font-mono text-stone-500 uppercase tracking-wider font-semibold">LeetCode</p>
+                <p className="text-sm font-bold text-stone-900 group-hover:text-[#991b1b] transition-colors">sagar_attri</p>
+              </div>
+              <ArrowUpRight size={16} className="text-stone-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </a>
           </div>
         </div>
 

@@ -1,5 +1,6 @@
 import React from 'react'
 import { Code, Layout, Database, Wrench, ShieldAlert } from 'lucide-react'
+import LeetCodeActivity from '../LeetCode/LeetCodeActivity.jsx'
 
 const categories = [
   {
@@ -94,6 +95,8 @@ function Skill() {
           )
         })}
       </div>
+
+      <LeetCodeActivity />
 
     </div>
   )

@@ -3,6 +3,7 @@ import portfolioimg from '../../assets/Porfolio_image.png'
 import github from '../../assets/github-svgrepo-com.svg'
 import insta from '../../assets/instagram-1-svgrepo-com.svg'
 import linkedin from '../../assets/instagram-one-svgrepo-com.svg'
+import leetcode from '../../assets/leetcode.svg'
 
 const ROLES = ['Web Developer', 'CS Student', 'CTF Enthusiast', 'Builder']
 
@@ -211,13 +212,14 @@ export default function Center() {
           </div>
 
           {/* Bottom: socials */}
-          <div className='flex w-full items-center pt-6 border-t-2 border-stone-200'>
+          <div className='flex flex-wrap w-full items-center gap-y-3 pt-6 border-t-2 border-stone-200'>
             <div className='flex items-center gap-1'>
               <span className='font-mono text-[9px] tracking-[0.2em] text-stone-400 uppercase mr-3'>Find me</span>
               {[
                 { href: 'https://www.linkedin.com/in/sagarattri', src: linkedin, alt: 'LinkedIn' },
                 { href: 'https://www.instagram.com/sagar.attrii/', src: insta, alt: 'Instagram' },
                 { href: 'https://github.com/SagarrAttri', src: github, alt: 'GitHub' },
+                { href: 'https://leetcode.com/u/sagar_attri/', src: leetcode, alt: 'LeetCode' },
               ].map((s) => (
                 <a
                   key={s.alt}
@@ -232,7 +234,7 @@ export default function Center() {
             </div>
 
             {/* Focus status badge */}
-            <div className='flex min-w-0 flex-1 items-center justify-end font-mono text-[11px] tracking-wider text-stone-600'>
+            <div className='flex grow items-center justify-end font-mono text-[11px] tracking-wider text-stone-600'>
               <div className='flex min-w-0 items-center gap-2 min-[360px]:gap-1 sm:gap-2'>
                 <span className="w-2 h-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" />
                 <span className="min-w-0 uppercase font-semibold text-stone-700 min-[360px]:whitespace-nowrap min-[360px]:text-[9px] min-[360px]:tracking-wide sm:text-[11px] sm:tracking-wider">Full-Stack & Security</span>
@@ -281,4 +283,3 @@ export default function Center() {
     </div>
   )
 }
-

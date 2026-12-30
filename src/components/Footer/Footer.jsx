@@ -2,6 +2,7 @@ import React from 'react'
 import github from '../../assets/github-svgrepo-com.svg'
 import insta from '../../assets/instagram-1-svgrepo-com.svg'
 import linkedin from '../../assets/instagram-one-svgrepo-com.svg'
+import leetcode from '../../assets/leetcode-light.svg'
 import { ArrowUpRight, ArrowUp, Sparkles, Terminal, Mail } from 'lucide-react'
 
 const navLinks = [
@@ -23,6 +24,12 @@ const socials = [
     handle: '/in/sagarattri',
     url: 'https://www.linkedin.com/in/sagarattri',
     icon: linkedin,
+  },
+  {
+    name: 'LeetCode',
+    handle: '/u/sagar_attri',
+    url: 'https://leetcode.com/u/sagar_attri/',
+    icon: leetcode,
   },
   {
     name: 'Instagram',
