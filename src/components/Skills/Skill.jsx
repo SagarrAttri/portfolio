@@ -37,10 +37,10 @@ const categories = [
 
 function Skill() {
   return (
-    <div id="skills" className="max-w-6xl mx-auto px-6 md:px-12 py-16 md:py-24">
+    <div id="skills" className="max-w-6xl mx-auto px-6 md:px-12 py-14 md:py-20">
 
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-14 pb-6 border-b border-stone-200">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-stone-200">
         <div>
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#991b1b] bg-red-50 border border-red-200 px-3 py-1 rounded-md inline-block mb-3">
             02 / Toolkit
