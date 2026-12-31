@@ -51,8 +51,18 @@ export default function QuoteSection() {
           style={{ clipPath: `inset(0 calc(100% - ${edge}) 0 0)` }}
           className={`absolute inset-0 flex items-center justify-center bg-[#991b1b] px-[17%] ${glide}`}
         >
-          <p className="text-center font-greek italic leading-snug text-base sm:text-xl md:text-3xl text-[#f5f0e8]">
-            Always strive to excel. Always be the best you can be.
+          <p className="flex flex-col items-center gap-2 text-center text-[#f5f0e8]">
+            <span className="font-display font-extrabold uppercase leading-tight tracking-tight text-sm sm:text-2xl md:text-4xl">
+              Always strive to{' '}
+              <span className="inline-block -rotate-3 bg-[#f5f0e8] text-[#991b1b] border-2 border-[#0f0f0f] shadow-[3px_3px_0px_0px_#0f0f0f] px-2">
+                excel.
+              </span>
+            </span>
+            <span className="flex items-center gap-3 font-mono uppercase text-[9px] md:text-xs tracking-[0.12em] md:tracking-[0.32em]">
+              <span aria-hidden="true" className="hidden md:block h-px w-10 bg-[#f5f0e8]/60" />
+              Always be the best you can be.
+              <span aria-hidden="true" className="hidden md:block h-px w-10 bg-[#f5f0e8]/60" />
+            </span>
           </p>
         </blockquote>
 
