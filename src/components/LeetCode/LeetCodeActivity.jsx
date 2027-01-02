@@ -4,25 +4,17 @@ import leetcodeIcon from '../../assets/leetcode.svg'
 import useLeetCodeActivity from '../../hooks/useLeetCodeActivity'
 import { buildCalendar, LEETCODE_PROFILE_URL } from '../../services/leetcode'
 
-// Muted forest greens that sit well on the cream and stone palette.
-const SHADES = ['#ebe7df', '#c2d1b8', '#92ad87', '#5f8260', '#365a3e']
+// Peach to maroon: hue and lightness both change, so each step stays distinct.
+const SHADES = ['#ebe7df', '#f8cfa6', '#f08a5d', '#d6453d', '#991b1b']
+// One colour per count: 0, 1, 2, 3, and 4 or more.
+const shadeIndex = (count) => Math.min(count, SHADES.length - 1)
+const LEGEND = ['0', '1', '2', '3', '4 or more']
 
 const format = (date, options) =>
   new Date(`${date}T00:00:00Z`).toLocaleDateString('en-GB', { ...options, timeZone: 'UTC' })
 
 const describe = ({ date, count }) =>
   `${count} ${count === 1 ? 'submission' : 'submissions'} on ${format(date, { day: 'numeric', month: 'short', year: 'numeric' })}`
-
-function monthLabels(weeks) {
-  const labels = weeks.map((week, i) => {
-    const first = week.find((d) => !d.hidden)
-    const month = first?.date.slice(0, 7)
-    const before = weeks[i - 1]?.find((d) => !d.hidden)?.date.slice(0, 7)
-    return month && month !== before ? format(first.date, { month: 'short' }) : ''
-  })
-  // Drop a label that would collide with the next one.
-  return labels.map((label, i) => (labels[i + 1] || labels[i + 2] ? '' : label))
-}
 
 export default function LeetCodeActivity() {
   const { data, loading, error, retry } = useLeetCodeActivity()
@@ -49,7 +41,7 @@ export default function LeetCodeActivity() {
   }
 
   const stats = calendar && [
-    ['Submissions', calendar.total, 'last 12 months'],
+    ['Questions solved', data.solved ?? '—', 'all time'],
     ['Active days', calendar.activeDays, 'last 12 months'],
     ['Current streak', calendar.currentStreak, 'days'],
     ['Max streak', calendar.maxStreak, 'days'],
@@ -117,32 +109,42 @@ export default function LeetCodeActivity() {
             aria-label={`LeetCode calendar: ${calendar.total} submissions on ${calendar.activeDays} days in the last 12 months`}
             className="overflow-x-auto pb-2"
           >
-            <div className="flex w-max mx-auto gap-[3px] pt-0.5 pr-1">
-              <div className="sticky left-0 z-10 bg-white flex flex-col gap-[3px] pr-1.5 font-mono text-[9px] leading-[11px] text-stone-500">
-                {['', '', 'Mon', '', 'Wed', '', 'Fri', ''].map((label, i) => (
-                  <span key={i} className="h-[11px]">{label}</span>
+            <div className="flex w-max mx-auto items-start pt-0.5 pr-1">
+              <div className="sticky left-0 z-10 bg-white flex flex-col gap-[3px] pr-2 font-mono text-[9px] leading-[10px] text-stone-500">
+                {['', 'Mon', '', 'Wed', '', 'Fri', ''].map((label, i) => (
+                  <span key={i} className="h-[10px]">{label}</span>
                 ))}
               </div>
-              {monthLabels(calendar.weeks).map((month, w) => (
-                <div key={calendar.weeks[w][0].date} className="flex flex-col gap-[3px] w-[11px]">
-                  <span className="h-[11px] whitespace-nowrap font-mono text-[9px] leading-[11px] text-stone-500">{month}</span>
-                  {calendar.weeks[w].map((day) =>
-                    day.hidden ? (
-                      <span key={day.date} className="w-[11px] h-[11px]" />
-                    ) : (
-                      <span
-                        key={day.date}
-                        onMouseEnter={(e) => showTip(e, day)}
-                        onClick={(e) => showTip(e, day)}
-                        style={{ backgroundColor: SHADES[day.level] }}
-                        className={`w-[11px] h-[11px] rounded-[2px] transition-[transform,opacity] duration-150 hover:scale-125 hover:outline hover:outline-1 hover:outline-stone-900 motion-reduce:transition-none ${
-                          focusLevel !== null && focusLevel !== day.level ? 'opacity-25' : ''
-                        }`}
-                      />
-                    ),
-                  )}
-                </div>
-              ))}
+              <div className="flex gap-[9px]">
+                {calendar.months.map((month) => (
+                  <div key={month.key} className="flex flex-col items-center gap-2">
+                    <div className="flex gap-[2px]">
+                      {month.weeks.map((week, w) => (
+                        <div key={w} className="flex flex-col gap-[3px]">
+                          {week.map((day, d) =>
+                            day ? (
+                              <span
+                                key={day.date}
+                                onMouseEnter={(e) => showTip(e, day)}
+                                onClick={(e) => showTip(e, day)}
+                                style={{ backgroundColor: SHADES[shadeIndex(day.count)] }}
+                                className={`w-[10px] h-[10px] rounded-[2px] transition-[transform,opacity] duration-150 hover:scale-125 hover:outline hover:outline-1 hover:outline-stone-900 motion-reduce:transition-none ${
+                                  focusLevel !== null && focusLevel !== shadeIndex(day.count) ? 'opacity-25' : ''
+                                }`}
+                              />
+                            ) : (
+                              <span key={d} className="w-[10px] h-[10px]" />
+                            ),
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    <span className="font-mono text-[9px] leading-[10px] text-stone-500">
+                      {format(`${month.key}-01`, { month: 'short' })}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
@@ -157,7 +159,8 @@ export default function LeetCodeActivity() {
                 <button
                   key={shade}
                   type="button"
-                  aria-label={`Highlight activity level ${level}`}
+                  aria-label={`Highlight days with ${LEGEND[level]} submissions`}
+                  title={`${LEGEND[level]} submissions`}
                   onMouseEnter={() => setFocusLevel(level)}
                   onFocus={() => setFocusLevel(level)}
                   onBlur={() => setFocusLevel(null)}

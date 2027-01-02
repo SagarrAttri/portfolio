@@ -1,7 +1,8 @@
 export const LEETCODE_PROFILE_URL = 'https://leetcode.com/u/sagar_attri/'
 
-const API_URL = 'https://leetcode-stats.tashif.codes/sagar_attri/heatmap'
-const CACHE_KEY = 'leetcode-heatmap:sagar_attri:v1'
+const STATS_URL = 'https://leetcode-stats.tashif.codes/sagar_attri'
+const HEATMAP_URL = `${STATS_URL}/heatmap`
+const CACHE_KEY = 'leetcode-heatmap:sagar_attri:v2'
 export const REFRESH_MS = 60 * 60 * 1000
 const TIMEOUT_MS = 12000
 const DAY_MS = 86400000
@@ -36,13 +37,29 @@ export function readCache() {
   }
 }
 
+async function getJson(url, signal) {
+  const res = await fetch(url, { signal })
+  if (!res.ok) throw new Error(`LeetCode API responded with ${res.status}`)
+  return res.json()
+}
+
 async function request() {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS)
   try {
-    const res = await fetch(API_URL, { signal: controller.signal })
-    if (!res.ok) throw new Error(`LeetCode API responded with ${res.status}`)
-    const entry = { days: parseDays(await res.json()), fetchedAt: Date.now() }
+    const [heatmap, stats] = await Promise.allSettled([
+      getJson(HEATMAP_URL, controller.signal),
+      getJson(STATS_URL, controller.signal),
+    ])
+    if (heatmap.status === 'rejected') throw heatmap.reason
+
+    const solved = stats.value?.totalSolved ?? stats.value?.data?.totalSolved
+    const entry = {
+      days: parseDays(heatmap.value),
+      // If only the stats call fails, keep the last known count.
+      solved: Number.isFinite(solved) ? solved : (readCache()?.solved ?? null),
+      fetchedAt: Date.now(),
+    }
     try {
       localStorage.setItem(CACHE_KEY, JSON.stringify(entry))
     } catch {
@@ -66,7 +83,7 @@ export function getActivity({ force = false } = {}) {
   return inFlight
 }
 
-/** Turns the daily list into calendar weeks (Sunday first) and stats. */
+/** Turns the daily list into month blocks and stats. */
 export function buildCalendar(days, now = Date.now()) {
   const today = toKey(now)
   const past = days.filter((d) => d.date <= today)
@@ -80,21 +97,23 @@ export function buildCalendar(days, now = Date.now()) {
 
   let total = 0
   let activeDays = 0
-  const cells = []
-  for (let t = start - new Date(start).getUTCDay() * DAY_MS; t <= end; t += DAY_MS) {
+  const months = []
+  for (let t = start; t <= end; t += DAY_MS) {
     const date = toKey(t)
-    if (t < start) {
-      cells.push({ date, hidden: true })
-      continue
-    }
     const day = byDate.get(date) ?? { date, count: 0, level: 0 }
     total += day.count
     if (day.count > 0) activeDays += 1
-    cells.push(day)
-  }
 
-  const weeks = []
-  for (let i = 0; i < cells.length; i += 7) weeks.push(cells.slice(i, i + 7))
+    // Each month gets its own block of week columns, Sunday on top.
+    let month = months[months.length - 1]
+    if (month?.key !== date.slice(0, 7)) {
+      month = { key: date.slice(0, 7), weeks: [] }
+      months.push(month)
+    }
+    const weekday = new Date(t).getUTCDay()
+    if (!month.weeks.length || weekday === 0) month.weeks.push(Array(7).fill(null))
+    month.weeks[month.weeks.length - 1][weekday] = day
+  }
 
   // Streaks use the whole history, not only the visible year.
   let maxStreak = 0
@@ -111,5 +130,5 @@ export function buildCalendar(days, now = Date.now()) {
   if (gap === 0) currentStreak = run || previousRun
   else if (gap === 1) currentStreak = run
 
-  return { weeks, total, activeDays, currentStreak, maxStreak, lastDate: toKey(end) }
+  return { months, total, activeDays, currentStreak, maxStreak, lastDate: toKey(end) }
 }
