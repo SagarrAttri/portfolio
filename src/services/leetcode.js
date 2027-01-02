@@ -2,7 +2,7 @@ export const LEETCODE_PROFILE_URL = 'https://leetcode.com/u/sagar_attri/'
 
 const STATS_URL = 'https://leetcode-stats.tashif.codes/sagar_attri'
 const HEATMAP_URL = `${STATS_URL}/heatmap`
-const CACHE_KEY = 'leetcode-heatmap:sagar_attri:v2'
+const CACHE_KEY = 'leetcode-heatmap:sagar_attri:v3'
 export const REFRESH_MS = 5 * 60 * 1000
 const TIMEOUT_MS = 12000
 const DAY_MS = 86400000
@@ -38,7 +38,7 @@ export function readCache() {
 }
 
 async function getJson(url, signal) {
-  const res = await fetch(url, { signal })
+  const res = await fetch(url, { signal, cache: 'no-store' })
   if (!res.ok) throw new Error(`LeetCode API responded with ${res.status}`)
   return res.json()
 }
